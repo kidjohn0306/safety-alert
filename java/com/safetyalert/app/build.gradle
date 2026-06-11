@@ -1,0 +1,67 @@
+plugins {
+    id 'com.android.application'
+    id 'org.jetbrains.kotlin.android'
+    id 'com.google.gms.google-services'
+}
+
+def localProperties = new Properties()
+def localPropertiesFile = rootProject.file('local.properties')
+if (localPropertiesFile.exists()) {
+    localProperties.load(new FileInputStream(localPropertiesFile))
+}
+
+android {
+    namespace 'com.safetyalert.app'
+    compileSdk 34
+
+    defaultConfig {
+        applicationId "com.safetyalert.app"
+        minSdk 26
+        targetSdk 34
+        versionCode 1
+        versionName "1.0"
+
+        manifestPlaceholders = [GOOGLE_MAPS_API_KEY: localProperties['MAPS_API_KEY'] ?: ""]
+
+        buildConfigField "String", "ITS_AUTH_KEY", "\"${localProperties['ITS_AUTH_KEY'] ?: ''}\""
+        buildConfigField "String", "TRAFFIC_ZONE_AUTH_KEY", "\"${localProperties['TRAFFIC_ZONE_AUTH_KEY'] ?: ''}\""
+        buildConfigField "String", "FIRE_SERVICE_KEY", "\"${localProperties['FIRE_SERVICE_KEY'] ?: ''}\""
+        buildConfigField "String", "DISASTER_SERVICE_KEY", "\"${localProperties['DISASTER_SERVICE_KEY'] ?: ''}\""
+    }
+
+    buildFeatures {
+        viewBinding true
+        buildConfig true
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+
+    kotlinOptions {
+        jvmTarget = '17'
+    }
+}
+
+repositories {
+    google()
+    mavenCentral()
+}
+
+dependencies {
+    implementation 'androidx.core:core-ktx:1.13.1'
+    implementation 'androidx.appcompat:appcompat:1.6.1'
+    implementation 'com.google.android.material:material:1.11.0'
+    implementation 'androidx.constraintlayout:constraintlayout:2.1.4'
+
+    implementation 'com.google.android.gms:play-services-maps:18.1.0'
+    implementation 'com.google.android.gms:play-services-location:21.0.1'
+
+    // ✅ Firebase Firestore/Auth
+    implementation platform('com.google.firebase:firebase-bom:33.2.0')
+    implementation 'com.google.firebase:firebase-firestore-ktx'
+    implementation 'com.google.firebase:firebase-auth-ktx'
+
+    implementation 'androidx.lifecycle:lifecycle-viewmodel-ktx:2.7.0'
+}

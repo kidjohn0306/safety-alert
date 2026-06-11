@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    
+    <!-- 위치 핀 (Location Pin) - 드롭 모양 -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M54,26 C44,26 36,34 36,44 C36,54 54,80 54,80 C54,80 72,54 72,44 C72,34 64,26 54,26 Z"/>
+    
+    <!-- 방패 (Shield) - 핀 내부 상단 원형 부분에 흰색으로 배치 -->
+    <!-- 방패 상단 반원 (흰색) -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M54,30 C48,30 43,35 43,41 C43,47 48,52 54,52 C60,52 65,47 65,41 C65,35 60,30 54,30 Z"/>
+    
+    <!-- 방패 본체 - 전통적인 방패 모양 (위쪽이 둥글고 아래쪽이 뾰족함) -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M54,30 
+            Q48,30 43,35 
+            L43,48 
+            Q43,50 45,52 
+            L54,55 
+            L63,52 
+            Q65,50 65,48 
+            L65,35 
+            Q60,30 54,30 Z"/>
+    
+    <!-- 방패 내부 장식 (선택사항) - 파란색으로 구분 -->
+    <path
+        android:fillColor="#2196F3"
+        android:pathData="M54,35 
+            Q50,35 47,38 
+            L47,47 
+            Q47,49 49,51 
+            L54,53 
+            L59,51 
+            Q61,49 61,47 
+            L61,38 
+            Q58,35 54,35 Z"/>
+</vector>
